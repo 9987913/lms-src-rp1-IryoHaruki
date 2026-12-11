@@ -333,5 +333,17 @@ public class StudentAttendanceService {
 		// 完了メッセージ
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
-
+	
+//	/**
+//	 * 過去日の未入力チェック
+//	 * 
+//	 * @return チェック結果（true/false）
+//	 * @throws ParseException
+//	 */
+//	public Boolean notEnterCheck() throws ParseException {
+//		
+//		LocalDate today = LocalDate.now();
+//		
+//		Integer = tStudentAttendanceMapper.notEnterCount();
+//	}
 }

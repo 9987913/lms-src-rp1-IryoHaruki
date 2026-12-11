@@ -73,6 +73,6 @@ public interface TStudentAttendanceMapper {
 	 * @param trainingDate
 	 * @return 勤怠情報（受講生入力）エンティティ
 	 */
-	List<TStudentAttendance> notEnterCount(@Param("lmsUserId") Integer lmsUserId, 
+	Integer notEnterCount(@Param("lmsUserId") Integer lmsUserId, 
 			@Param("deleteFlg") Short deleteFlg, @Param("trainingDate") Date trainingDate);
 }
