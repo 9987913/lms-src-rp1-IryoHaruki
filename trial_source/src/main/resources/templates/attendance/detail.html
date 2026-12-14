@@ -86,6 +86,20 @@
 			const minutes = ('0' + today.getMinutes()).slice(-2);
 			return hours + ':' + minutes;
 		}
+		
+		let notEnterCheck = [[${notEnterCheck}]] ;
+		
+		console.log([[${textTest}]]);
+		console.log(notEnterCheck, typeof notEnterCheck);
+		
+		window.addEventListener('submit',event => {
+			
+			 if (notEnterCheck){
+				 alert("\n過去日の勤怠に未入力があります。");
+			 }else{
+				 alert("\nテスト文。");
+			 }
+		 });
 	</script>
 
 </body>

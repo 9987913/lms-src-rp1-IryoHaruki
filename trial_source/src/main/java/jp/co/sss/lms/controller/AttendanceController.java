@@ -49,7 +49,11 @@ public class AttendanceController {
 		// 勤怠の未入力日の取得
 		Boolean notEnterCheck = studentAttendanceService.notEnterCheck();
 		model.addAttribute("notEnterCheck", notEnterCheck);
-
+		
+		System.out.println("notEnterCountは:" + notEnterCheck);
+		System.out.println("modelの中身は：" + model.getAttribute("notEnterCheck"));
+		
+		model.addAttribute("textTest","hello");
 		return "attendance/detail";
 	}
 

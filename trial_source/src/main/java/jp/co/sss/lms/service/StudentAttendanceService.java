@@ -347,10 +347,7 @@ public class StudentAttendanceService {
 		Integer unenteredCount = tStudentAttendanceMapper.notEnterCount(loginUserDto.getLmsUserId(), 
 				Constants.DB_FLG_FALSE, today);
 		
-		if(unenteredCount > 0) {
-			return true;
-		}else{
-			return false;
-		}
+			System.out.println("カウント数は：" + unenteredCount );
+			return unenteredCount > 0;
 	}
 }
