@@ -333,20 +333,21 @@ public class StudentAttendanceService {
 		// 完了メッセージ
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
-	
+
 	/**
 	 * 過去日の未入力チェック
 	 * 
+	 * @author iryo - Task.25
 	 * @return チェック結果（true/false）
 	 * @throws ParseException
 	 */
 	public Boolean notEnterCheck() throws ParseException {
-		
+
 		Date today = new Date();
-		
-		Integer unenteredCount = tStudentAttendanceMapper.notEnterCount(loginUserDto.getLmsUserId(), 
+
+		Integer unenteredCount = tStudentAttendanceMapper.notEnterCount(loginUserDto.getLmsUserId(),
 				Constants.DB_FLG_FALSE, today);
-		
-			return unenteredCount > 0;
+
+		return unenteredCount > 0;
 	}
 }

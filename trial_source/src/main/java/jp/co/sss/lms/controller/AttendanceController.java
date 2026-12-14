@@ -32,6 +32,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 初期表示
+	 * @author iryo - Task.25
 	 * 
 	 * @param lmsUserId
 	 * @param courseId
@@ -46,10 +47,11 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-		// 勤怠の未入力日の取得
+
+		// 井料遥貴 - Task25 (勤怠の未入力日の取得)
 		Boolean notEnterCheck = studentAttendanceService.notEnterCheck();
 		model.addAttribute("notEnterCheck", notEnterCheck);
-		
+
 		return "attendance/detail";
 	}
 
