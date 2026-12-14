@@ -1,6 +1,7 @@
 package jp.co.sss.lms.service;
 
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -342,12 +343,17 @@ public class StudentAttendanceService {
 	 * @throws ParseException
 	 */
 	public Boolean notEnterCheck() throws ParseException {
-
-		Date today = new Date();
-
+		
+		Date date = new Date();
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		String dateStr = sdf.format(date);
+		Date dateOnly = sdf.parse(dateStr);
+		
 		Integer unenteredCount = tStudentAttendanceMapper.notEnterCount(loginUserDto.getLmsUserId(),
-				Constants.DB_FLG_FALSE, today);
-
+				Constants.DB_FLG_FALSE, dateOnly);
+		
+		
+		System.out.println("unenteredCountは"+ unenteredCount);
 		return unenteredCount > 0;
 	}
 }

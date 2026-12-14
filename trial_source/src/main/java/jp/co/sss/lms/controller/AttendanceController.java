@@ -51,7 +51,9 @@ public class AttendanceController {
 		// 井料遥貴 - Task25 (勤怠の未入力日の取得)
 		Boolean notEnterCheck = studentAttendanceService.notEnterCheck();
 		model.addAttribute("notEnterCheck", notEnterCheck);
-
+		
+		
+		System.out.println("notEnterCheckは"+ notEnterCheck );
 		return "attendance/detail";
 	}
 
