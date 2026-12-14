@@ -87,17 +87,12 @@
 			return hours + ':' + minutes;
 		}
 		
-		let notEnterCheck = [[${notEnterCheck}]] ;
+		let notEnterCheck = /*[[${notEnterCheck}]]*/ false;
 		
-		console.log([[${textTest}]]);
-		console.log(notEnterCheck, typeof notEnterCheck);
-		
-		window.addEventListener('submit',event => {
+		window.addEventListener('DOMContentLoaded',function() {
 			
 			 if (notEnterCheck){
 				 alert("\n過去日の勤怠に未入力があります。");
-			 }else{
-				 alert("\nテスト文。");
 			 }
 		 });
 	</script>
