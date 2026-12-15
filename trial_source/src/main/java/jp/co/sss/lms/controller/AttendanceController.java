@@ -52,8 +52,6 @@ public class AttendanceController {
 		Boolean notEnterCheck = studentAttendanceService.notEnterCheck();
 		model.addAttribute("notEnterCheck", notEnterCheck);
 		
-		
-		System.out.println("notEnterCheckは"+ notEnterCheck );
 		return "attendance/detail";
 	}
 
