@@ -21,5 +21,13 @@ public class AttendanceManagementDto extends StudentAttendanceDto {
 	private String blankTimeValue;
 	/** セクション名 */
 	private String sectionName;
-
+	/** 出勤時間（時間 文字列） */
+	private String trainingStartHourTime;
+	/** 出勤時間（分 文字列） */
+	private String trainingStartMinuteTime;
+	/** 退勤時間（時間 文字列） */
+    private String trainingEndHourTime;
+    /** 退勤時間（分 文字列） */
+	private String trainingEndMinuteTime;
+	
 }
