@@ -51,28 +51,27 @@
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
 								
-								<td class="w80">
-									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control">
-										<option th:each="blankTime : ${attendanceForm.blankTimes}" th:value="${blankTime.key}" th:inlne="text" class="form-control" 
-											th:selected="${blankTime.key == dailyAttendanceForm.blankTime}">[[${blankTime.value}]]</option>
+								<td class="w70">
+									<select th:name="|attendanceList[${stat.index}].hourMap|" class="form-control">
+										<option th:each="hourMap : ${attendanceForm.hourMap}" th:value="${hourMap.key}" th:inlne="text" class="form-control" 
+											th:selected="${hourMap.key == dailyAttendanceForm.trainingStartHourTime}">[[${hourMap.value}]]</option>
+									</select>
+								<td class="w70">
+									<select th:name="|attendanceList[${stat.index}].minuteMap|" class="form-control">
+										<option th:each="minuteMap : ${attendanceForm.minuteMap}" th:value="${minuteMap.key}" th:inlne="text" class="form-control" 
+											th:selected="${minuteMap.key == dailyAttendanceForm.trainingStartMinuteTime}">[[${minuteMap.value}]]</option>
 									</select>
 								</td>
-								<td class="w80">
-									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control">
-										<option th:each="blankTime : ${attendanceForm.blankTimes}" th:value="${blankTime.key}" th:inlne="text" class="form-control" 
-											th:selected="${blankTime.key == dailyAttendanceForm.blankTime}">[[${blankTime.value}]]</option>
+								<td class="w70">
+									<select th:name="|attendanceList[${stat.index}].hourMap|" class="form-control">
+										<option th:each="hourMap : ${attendanceForm.hourMap}" th:value="${hourMap.key}" th:inlne="text" class="form-control" 
+											th:selected="${hourMap.key == dailyAttendanceForm.trainingEndHourTime}">[[${hourMap.value}]]</option>
 									</select>
 								</td>
-								<td class="w80">
-									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control">
-										<option th:each="blankTime : ${attendanceForm.blankTimes}" th:value="${blankTime.key}" th:inlne="text" class="form-control" 
-											th:selected="${blankTime.key == dailyAttendanceForm.blankTime}">[[${blankTime.value}]]</option>
-									</select>
-								</td>
-								<td class="w80">
-									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control">
-										<option th:each="blankTime : ${attendanceForm.blankTimes}" th:value="${blankTime.key}" th:inlne="text" class="form-control" 
-											th:selected="${blankTime.key == dailyAttendanceForm.blankTime}">[[${blankTime.value}]]</option>
+								<td class="w70">
+									<select th:name="|attendanceList[${stat.index}].minuteMap|" class="form-control">
+										<option th:each="minuteMap : ${attendanceForm.minuteMap}" th:value="${minuteMap.key}" th:inlne="text" class="form-control" 
+											th:selected="${minuteMap.key == dailyAttendanceForm.trainingEndMinuteTime}">[[${minuteMap.value}]]</option>
 									</select>
 								</td>
 								
