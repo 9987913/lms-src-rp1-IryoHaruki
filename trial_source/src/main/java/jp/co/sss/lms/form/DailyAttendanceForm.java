@@ -20,19 +20,19 @@ public class DailyAttendanceForm {
 	/** 出勤時間 */
 	private String trainingStartTime;
 	
-	/** 出勤時間（時間 文字列） */
-	private String trainingStartHourTime;
-	/** 出勤時間（分 文字列） */
-	private String trainingStartMinuteTime;
+	/** 出勤時間（時間 Integer型） */
+	private Integer trainingStartHourTime;
+	/** 出勤時間（分 Integer型） */
+	private Integer trainingStartMinuteTime;
 	
 	/** 退勤時間 */
 	private String trainingEndTime;
 	
 	
-	/** 退勤時間（時間 文字列） */
-    private String trainingEndHourTime;
-    /** 退勤時間（分 文字列） */
-	private String trainingEndMinuteTime;
+	/** 退勤時間（時間 Integer型） */
+    private Integer trainingEndHourTime;
+    /** 退勤時間（分 Integer型） */
+	private Integer trainingEndMinuteTime;
 	
 	/** 中抜け時間 */
 	private Integer blankTime;

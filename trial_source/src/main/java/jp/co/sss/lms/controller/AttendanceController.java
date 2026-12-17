@@ -146,7 +146,7 @@ public class AttendanceController {
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 		
-		studentAttendanceService.formatConversion(attendanceForm);
+//		studentAttendanceService.formatConversion(attendanceForm);
 
 		return "attendance/detail";
 	}

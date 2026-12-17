@@ -118,6 +118,25 @@ public class AttendanceUtil {
 		return minuteMap;
 	}
 	
+//	/**
+//	 * 時間(時)の切り出し
+//	 *
+//	 * @return Integer型の出退勤時間（時）
+//	 */
+//	public Integer getHour(String workHourTime) {
+//		Integer convertedWorkHourTime = Integer.valueOf(workHourTime);
+//		return convertedWorkHourTime;	
+//	}
+//	
+//	/**
+//	 * 時間(分)の切り出し
+//	 *
+//	 * @return Integer型の出退勤時間（分）
+//	 */
+//	public Integer getMinute(String workMinuteTime) {
+//		Integer convertedWorkMinuteTime = Integer.valueOf(workMinuteTime);
+//		return convertedWorkMinuteTime;	
+//	}
 	
 	/**
 	 * 時刻分を丸めた本日日付を取得
