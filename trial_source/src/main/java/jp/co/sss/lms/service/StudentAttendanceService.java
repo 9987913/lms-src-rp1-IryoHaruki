@@ -385,19 +385,19 @@ public class StudentAttendanceService {
 	/**
 	 * 過去日の未入力チェック
 	 * 
-	 * @author iryo - Task.25
+	 * @author 井料遥貴 - Task.25
 	 * @return チェック結果（true/false）
 	 * @throws ParseException
 	 */
 	public Boolean notEnterCheck() throws ParseException {
 		
-		Date date = new Date();
+		Date today = new Date();
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-		String dateStr = sdf.format(date);
-		Date dateOnly = sdf.parse(dateStr);
+		String todayStr = sdf.format(today);
+		today = sdf.parse(todayStr);
 		
 		Integer unenteredCount = tStudentAttendanceMapper.notEnterCount(loginUserDto.getLmsUserId(),
-				Constants.DB_FLG_FALSE, dateOnly);
+				Constants.DB_FLG_FALSE, today);
 		
 		return unenteredCount > 0;
 	}

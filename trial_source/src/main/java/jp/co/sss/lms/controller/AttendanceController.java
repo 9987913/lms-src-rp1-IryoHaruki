@@ -32,7 +32,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 初期表示
-	 * @author iryo - Task.25
+	 * @author 東京ITスクール
 	 * 
 	 * @param lmsUserId
 	 * @param courseId
