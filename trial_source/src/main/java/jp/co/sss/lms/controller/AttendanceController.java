@@ -136,6 +136,7 @@ public class AttendanceController {
 	@RequestMapping(path = "/update", params = "complete", method = RequestMethod.POST)
 	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
 			throws ParseException {
+		
 		//井料遥貴 - Task26 (出退勤時間の入力形式の変更)
 		studentAttendanceService.formatConversion(attendanceForm);
 		// 更新
