@@ -207,7 +207,6 @@ public class StudentAttendanceService {
 
 	/**
 	 * 勤怠フォームへ設定
-	 * @author iryo
 	 * @param attendanceManagementDtoList
 	 * @return 勤怠編集フォーム
 	 * 
@@ -224,7 +223,7 @@ public class StudentAttendanceService {
 		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 		attendanceForm.setHourMap(attendanceUtil.getHourMap());
 		attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
-		
+
 		// 途中退校している場合のみ設定
 		if (loginUserDto.getLeaveDate() != null) {
 			attendanceForm
@@ -244,19 +243,20 @@ public class StudentAttendanceService {
 					.setTrainingStartTime(attendanceManagementDto.getTrainingStartTime());
 			dailyAttendanceForm
 					.setTrainingEndTime(attendanceManagementDto.getTrainingEndTime());
-			
-			//出勤時間の変換処理 勤怠Utilを呼び出し、時刻を時と分のInteger型に詰めなおしている。
+
+			/* 井料遥貴-Task26
+			出勤時間の変換処理：勤怠Utilを呼び出し、時刻を時と分のInteger型に詰めなおしている。*/
 			dailyAttendanceForm
 					.setTrainingStartHourTime(attendanceUtil.getHour(attendanceManagementDto.getTrainingStartTime()));
 			dailyAttendanceForm
-					.setTrainingStartMinuteTime(attendanceUtil.getMinute(attendanceManagementDto.getTrainingStartTime()));
-			
-			//退勤時間の変換処理 勤怠Utilを呼び出し、時刻を時と分のInteger型に詰めなおしている。
+					.setTrainingStartMinuteTime(
+							attendanceUtil.getMinute(attendanceManagementDto.getTrainingStartTime()));
+			//退勤時間の変換処理：勤怠Utilを呼び出し、時刻を時と分のInteger型に詰めなおしている。
 			dailyAttendanceForm
 					.setTrainingEndHourTime(attendanceUtil.getHour(attendanceManagementDto.getTrainingEndTime()));
 			dailyAttendanceForm
 					.setTrainingEndMinuteTime(attendanceUtil.getMinute(attendanceManagementDto.getTrainingEndTime()));
-			
+
 			if (attendanceManagementDto.getBlankTime() != null) {
 				dailyAttendanceForm.setBlankTime(attendanceManagementDto.getBlankTime());
 				dailyAttendanceForm.setBlankTimeValue(String.valueOf(
@@ -274,67 +274,67 @@ public class StudentAttendanceService {
 		}
 
 		return attendanceForm;
-		
+
 	}
-	
+
 	/**
-	 * 出勤／退勤時間をhh:mm形式に設定
-	 * @author 井料遥貴
+	 * 入力された出勤・退勤時間をhh:mm形式に設定
+	 * @author 井料遥貴 - Task.26
 	 * @param attendanceForm
 	 * @return なし
 	 */
 	public void formatConversion(AttendanceForm attendanceForm) {
-		for(DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
-			
+		for (DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
+
 			//出勤時間の空欄チェック
-			if(dailyAttendanceForm.getTrainingStartHourTime() != null 
+			if (dailyAttendanceForm.getTrainingStartHourTime() != null
 					&& dailyAttendanceForm.getTrainingStartMinuteTime() != null) {
 				//時をInteger型に修正（出勤時間）
 				Integer startHourTime = dailyAttendanceForm.getTrainingStartHourTime();
 				//一覧表示の出勤時間に合うよう時をString型に修正
 				String startHourTimeStr = String.format("%02d", startHourTime);
-				
+
 				//分をInteger型に修正（出勤時間）
 				Integer startMinuteTime = dailyAttendanceForm.getTrainingStartMinuteTime();
 				//一覧表示の出勤時間に合うよう時をString型に修正
 				String startMinuteTimeStr = String.format("%02d", startMinuteTime);
-				
+
 				//4文字の文字列に結合(hh:mm)
 				String startTime = startHourTimeStr + startMinuteTimeStr;
 				//4文字の文字列を画面の出勤時間にセットする。
-			    dailyAttendanceForm.setTrainingStartTime(startTime);
-			    
-			}else{
+				dailyAttendanceForm.setTrainingStartTime(startTime);
+
+			} else {
 				//出勤時間がnullの場合はnullをセットする。
 				dailyAttendanceForm.setTrainingStartTime(null);
 			}
-			
+
 			//退勤時間の空欄チェック
-			if(dailyAttendanceForm.getTrainingEndHourTime() != null 
+			if (dailyAttendanceForm.getTrainingEndHourTime() != null
 					&& dailyAttendanceForm.getTrainingEndMinuteTime() != null) {
-				
+
 				//時をInteger型に修正（退勤時間）
 				Integer endHourTime = dailyAttendanceForm.getTrainingEndHourTime();
 				//一覧表示の出勤時間に合うよう時をString型に修正
 				String endHourTimeStr = String.format("%02d", endHourTime);
-				
+
 				//分をInteger型に修正（退勤時間）
 				Integer endMinuteTime = dailyAttendanceForm.getTrainingEndMinuteTime();
 				//一覧表示の出勤時間に合うよう時をString型に修正
 				String endMinuteTimeStr = String.format("%02d", endMinuteTime);
-				
+
 				//4文字の文字列に結合(hh:mm)
 				String endTime = endHourTimeStr + endMinuteTimeStr;
 				//4文字の文字列を画面の出勤時間にセットする。
-			    dailyAttendanceForm.setTrainingEndTime(endTime);
-			    
-			}else{
+				dailyAttendanceForm.setTrainingEndTime(endTime);
+
+			} else {
 				//退勤時間がnullの場合はnullをセットする。
 				dailyAttendanceForm.setTrainingEndTime(null);
 			}
 		}
 	}
-	
+
 	/**
 	 * 勤怠登録・更新処理
 	 * 
@@ -420,15 +420,15 @@ public class StudentAttendanceService {
 	 * @throws ParseException
 	 */
 	public Boolean notEnterCheck() throws ParseException {
-		
+
 		Date today = new Date();
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 		String todayStr = sdf.format(today);
 		today = sdf.parse(todayStr);
-		
+
 		Integer unenteredCount = tStudentAttendanceMapper.notEnterCount(loginUserDto.getLmsUserId(),
 				Constants.DB_FLG_FALSE, today);
-		
+
 		return unenteredCount > 0;
 	}
 }

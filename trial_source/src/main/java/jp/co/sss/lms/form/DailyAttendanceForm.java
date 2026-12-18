@@ -34,6 +34,7 @@ public class DailyAttendanceForm {
     private Integer trainingEndHourTime;
     /** 退勤時間（分 Integer型） */
 	private Integer trainingEndMinuteTime;
+	
 	/** 中抜け時間 */
 	private Integer blankTime;
 	/** 中抜け時間（画面表示用） */
