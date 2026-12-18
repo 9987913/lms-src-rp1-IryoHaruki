@@ -17,12 +17,11 @@ import jp.co.sss.lms.mapper.MSectionMapper;
  */
 @Component
 public class AttendanceUtil {
-
 	@Autowired
 	private DateUtil dateUtil;
 	@Autowired
 	private MSectionMapper mSectionMapper;
-	
+
 	/**
 	 * SSS定時・出退勤時間を元に、遅刻早退を判定をする
 	 * 
@@ -35,7 +34,7 @@ public class AttendanceUtil {
 		return getStatus(trainingStartTime, trainingEndTime, Constants.SSS_WORK_START_TIME,
 				Constants.SSS_WORK_END_TIME);
 	}
-
+	
 	/**
 	 * 与えられた定時・出退勤時間を元に、遅刻早退を判定する
 	 * 
@@ -72,7 +71,7 @@ public class AttendanceUtil {
 		}
 		return AttendanceStatusEnum.NONE;
 	}
-
+	
 	/**
 	 * 中抜け時間を時(hour)と分(minute)に変換
 	 *
@@ -85,72 +84,74 @@ public class AttendanceUtil {
 		TrainingTime total = new TrainingTime(hour, minute);
 		return total;
 	}
-	
 	/**
-	 * 時間のプルダウンマップを生成
-	 *
+	 * 時間（hour）のプルダウンマップを生成
+	 * @author 井料遥貴 - Task.26
 	 * @return 1時間刻みの時間(数値)マップ
 	 */
-	public LinkedHashMap<Integer, String> getHourMap(){
-		
+	public LinkedHashMap<Integer, String> getHourMap() {
 		LinkedHashMap<Integer, String> hourMap = new LinkedHashMap<>();
+		//初期値に未記入の状態を設定
 		hourMap.put(null, "");
-		
-		for(int i = 0; i < 24; i++) {
-			hourMap.put( i, String.format("%02d",i));
+		//hourを23時まで表記されるように設定
+		for (int i = 0; i < 24; i++) {
+			hourMap.put(i, String.format("%02d", i));
 		}
 		return hourMap;
 	}
-	
+
 	/**
-	 * 時間のプルダウンマップを生成
-	 *
+	 * 時間（minute）のプルダウンマップを生成
+	 * @author 井料遥貴 - Task.26
 	 * @return 1分刻みの時間(数値)マップ
 	 */
-	public LinkedHashMap<Integer, String> getMinuteMap(){
-		
+	public LinkedHashMap<Integer, String> getMinuteMap() {
 		LinkedHashMap<Integer, String> minuteMap = new LinkedHashMap<>();
+		//初期値に未記入の状態を設定
 		minuteMap.put(null, "");
-		
-		for(int i = 0; i < 60; i++) {
-			minuteMap.put( i, String.format("%02d",i));
+		//minuteを59分まで表記されるように設定
+		for (int i = 0; i < 60; i++) {
+			minuteMap.put(i, String.format("%02d", i));
 		}
 		return minuteMap;
 	}
-	
+
 	/**
-	 * 出退勤時間(時)の切り出し
-	 *
+	 * 出退勤時間(hour)の切り出し
+	 * @author 井料遥貴 - Task.26
+	 * @param String HourTime 出退勤時間の文字列
 	 * @return Integer型の出退勤時間（時), 空欄の場合のnull
 	 */
 	public Integer getHour(String HourTime) {
-		
-		if(HourTime != null && !HourTime.isEmpty()) {
-		//出勤時間の「時」を抜き出して代入
-		String HourTimeStr = HourTime.substring(0, 2);
-		Integer HourTimeInt = Integer.parseInt(HourTimeStr);
+		//出退勤時間の文字列のうち、hourに当たる部分を抜き出し、Integer型に変換
+		if (HourTime != null && !HourTime.isEmpty()) {
+			//出勤時間の「時」を抜き出して代入
+			String HourTimeStr = HourTime.substring(0, 2);
+			Integer HourTimeInt = Integer.parseInt(HourTimeStr);
 			return HourTimeInt;
-		}else {
-			return null;		
-		}	
+		} else {
+			return null;
+		}
 	}
+
 	/**
 	 * 出退勤時間(分)の切り出し
-	 *
+	 * @author 井料遥貴 - Task.26
+	 * @param String MinuteTime 出退勤時間の文字列
 	 * @return Integer型の出退勤時間（分), 空欄の場合のnull
 	 */
 	public Integer getMinute(String MinuteTime) {
-		
-		if(MinuteTime != null && !MinuteTime.isEmpty()) {
+		//出退勤時間の文字列のうち、minuteに当たる部分を抜き出し、Integer型に変換
+		if (MinuteTime != null && !MinuteTime.isEmpty()) {
 			//出勤時間の「分」を抜き出して代入
-		String MinuteTimeStr = MinuteTime.substring(3);
-		Integer MinuteTimeInt = Integer.parseInt(MinuteTimeStr);
+			String MinuteTimeStr = MinuteTime.substring(3);
+			Integer MinuteTimeInt = Integer.parseInt(MinuteTimeStr);
 			return MinuteTimeInt;
-		}else {
+		} else {
 			return null;
-		}	
+		}
 	}
-	
+
 	/**
 	 * 時刻分を丸めた本日日付を取得
 	 * 
@@ -182,17 +183,13 @@ public class AttendanceUtil {
 
 			if (hour == 0) {
 				time = minute + "分";
-
 			} else if (minute == 0) {
 				time = hour + "時間";
 			} else {
 				time = hour + "時" + minute + "分";
 			}
-
 			map.put(i, time);
-
 			i = i + 15;
-
 		}
 		return map;
 	}
