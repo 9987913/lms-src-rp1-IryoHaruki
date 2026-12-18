@@ -20,14 +20,17 @@ public class DailyAttendanceForm {
 	/** 出勤時間（画面表示用） */
 	private String trainingStartTime;
 	
-	/** 出勤時間（時間 Integer型） */
+	/** 井料遥貴-Task.26
+	出勤時間（時間 Integer型） */
 	private Integer trainingStartHourTime;
 	/** 出勤時間（分 Integer型） */
 	private Integer trainingStartMinuteTime;
+	
 	/** 退勤時間（画面表示用） */
 	private String trainingEndTime;
 	
-	/** 退勤時間（時間 Integer型） */
+	/** 井料遥貴-Task.26
+	 退勤時間（時間 Integer型） */
     private Integer trainingEndHourTime;
     /** 退勤時間（分 Integer型） */
 	private Integer trainingEndMinuteTime;
