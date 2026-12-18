@@ -34,7 +34,6 @@ public class AttendanceForm {
 	private LinkedHashMap<Integer, String> hourMap;
 	/** 分マップ(プルダウン) */
 	private LinkedHashMap<Integer, String> minuteMap;
-	
 	/** 日次の勤怠フォームリスト */
 	private List<DailyAttendanceForm> attendanceList;
 

@@ -22,7 +22,7 @@ public class AttendanceUtil {
 	private DateUtil dateUtil;
 	@Autowired
 	private MSectionMapper mSectionMapper;
-
+	
 	/**
 	 * SSS定時・出退勤時間を元に、遅刻早退を判定をする
 	 * 
@@ -118,25 +118,38 @@ public class AttendanceUtil {
 		return minuteMap;
 	}
 	
-//	/**
-//	 * 時間(時)の切り出し
-//	 *
-//	 * @return Integer型の出退勤時間（時）
-//	 */
-//	public Integer getHour(String workHourTime) {
-//		Integer convertedWorkHourTime = Integer.valueOf(workHourTime);
-//		return convertedWorkHourTime;	
-//	}
-//	
-//	/**
-//	 * 時間(分)の切り出し
-//	 *
-//	 * @return Integer型の出退勤時間（分）
-//	 */
-//	public Integer getMinute(String workMinuteTime) {
-//		Integer convertedWorkMinuteTime = Integer.valueOf(workMinuteTime);
-//		return convertedWorkMinuteTime;	
-//	}
+	/**
+	 * 出退勤時間(時)の切り出し
+	 *
+	 * @return Integer型の出退勤時間（時), 空欄の場合のnull
+	 */
+	public Integer getHour(String HourTime) {
+		
+		if(HourTime != null && !HourTime.isEmpty()) {
+		//出勤時間の「時」を抜き出して代入
+		String HourTimeStr = HourTime.substring(0, 2);
+		Integer HourTimeInt = Integer.parseInt(HourTimeStr);
+			return HourTimeInt;
+		}else {
+			return null;		
+		}	
+	}
+	/**
+	 * 出退勤時間(分)の切り出し
+	 *
+	 * @return Integer型の出退勤時間（分), 空欄の場合のnull
+	 */
+	public Integer getMinute(String MinuteTime) {
+		
+		if(MinuteTime != null && !MinuteTime.isEmpty()) {
+			//出勤時間の「分」を抜き出して代入
+		String MinuteTimeStr = MinuteTime.substring(3);
+		Integer MinuteTimeInt = Integer.parseInt(MinuteTimeStr);
+			return MinuteTimeInt;
+		}else {
+			return null;
+		}	
+	}
 	
 	/**
 	 * 時刻分を丸めた本日日付を取得
