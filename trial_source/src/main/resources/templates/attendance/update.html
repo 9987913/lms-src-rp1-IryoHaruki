@@ -103,6 +103,16 @@
 			</form>
 		</div>
 	</div>
-
+	
+	<script type="text/javascript" th:inline="javascript">
+	
+		/* 井料遥貴-Task27 勤怠直接管理画面にて、更新ボタンを押下した場合のポップアップ */
+		window.addEventListener('submit', (event) => {
+			if(!confirm("更新します。よろしいですか？")){
+				event.preventDefault();
+			}
+		 });
+	</script>
+	
 </body>
 </html>
