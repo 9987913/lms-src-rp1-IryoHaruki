@@ -344,11 +344,129 @@ public class StudentAttendanceService {
 	 */
 	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result){
 		for(DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
-			Integer noteInt = Integer.valueOf(dailyAttendanceForm.getNote());
-				if(noteInt > 100) {
-				}
+			
+			if(dailyAttendanceForm.getNote().length() > 100) {
+				result.rejectValue(
+						"note", 
+						"maxlength",
+						new Object[] {"備考",100}, 
+						"備考の長さが100を超えています。");
+			}else {
+				
+			}
+			
+			if(dailyAttendanceForm.getTrainingStartHourTime() == null && 
+					dailyAttendanceForm.getTrainingStartMinuteTime() != null) {
+				
+				result.rejectValue(
+						"trainingStartHourTime",
+						"input.invalid",
+						new Object[] {"出勤時間(時)"},
+						"出勤時間(時)が正しく入力されていません。");
+			}else {
+				
+			}
+			
+			if(dailyAttendanceForm.getTrainingStartHourTime() != null && 
+					dailyAttendanceForm.getTrainingStartMinuteTime() == null) {
+				
+				result.rejectValue(
+						"trainingStartMinuteTime",
+						"input.invalid",
+						new Object[] {"出勤時間(分)"},
+						"出勤時間(分)が正しく入力されていません。");
+			}else {
+				
+			}
+			
+			if(dailyAttendanceForm.getTrainingEndHourTime() == null && 
+					dailyAttendanceForm.getTrainingEndMinuteTime() != null) {
+				
+				result.rejectValue(
+						"trainingEndHourTime",
+						"input.invalid",
+						new Object[] {"退勤時間(時)"},
+						"退勤時間(時)が正しく入力されていません。");
+			}else {
+				
+			}
+			
+			if(dailyAttendanceForm.getTrainingEndHourTime() != null && 
+					dailyAttendanceForm.getTrainingEndMinuteTime() == null) {
+				
+				result.rejectValue(
+						"trainingEndMinuteTime",
+						"input.invalid",
+						new Object[] {"退勤時間(分)"},
+						"退勤時間(分)が正しく入力されていません。");
+			}else {
+				
+			}
+			
+			if(dailyAttendanceForm.getTrainingStartTime() == null &&
+					dailyAttendanceForm.getTrainingEndTime() != null) {
+				result.rejectValue(
+						"trainingStartTime",
+						"attendance.punchInEmpty",
+						"出勤情報がないため退勤情報を入力出来ません。");
+			}else {
+				
+			}
+			
+			if(dailyAttendanceForm.getBlankTime() != null) {
+				if(dailyAttendanceForm.getTrainingStartTime() == null && 
+					dailyAttendanceForm.getTrainingEndTime() == null) {
+					
+					result.rejectValue(
+							"trainingStartTime",
+							"input.invalid",
+							new Object[] {"出勤時間"},
+							"出勤時間が正しく入力されていません。");
+					
+					result.rejectValue(
+							"trainingEndTime",
+							"input.invalid",
+							new Object[] {"退勤時間"},
+							"退勤時間が正しく入力されていません。");
+				}else {}
+			}else {
+				
+			}
+			
+			
+			if(dailyAttendanceForm.getTrainingStartTime() != null &&
+					dailyAttendanceForm.getTrainingEndTime() != null) {
+				Integer startTimeInt = Integer.valueOf(dailyAttendanceForm.getTrainingStartTime());
+				Integer endTimeInt = Integer.valueOf(dailyAttendanceForm.getTrainingEndTime());
+				Integer workTime = endTimeInt - startTimeInt;
+				
+					if(dailyAttendanceForm.getTrainingStartTime() != null && 
+							dailyAttendanceForm.getTrainingEndTime() != null) {
+						if(endTimeInt < startTimeInt) {
+							result.rejectValue(
+									"trainingStartTime", 
+									"attendance.trainingTimeRange", 
+									new Object[] {"退勤時刻","出勤時刻"}, 
+									"退勤時刻は出勤時刻より後でなければいけません。");
+						}else {}
+					}else {
+						
+					}
+					
+					if(dailyAttendanceForm.getBlankTime() != null) {
+						if(dailyAttendanceForm.getBlankTime() > workTime) {
+							result.rejectValue(
+									"blankTime",
+									"attendance.blankTimeError",
+									"中抜け時間が勤務時間を超えています。");
+						}else {}	
+					}else {
+						
+					}	
 		}
 	}
+	
+}
 	
 	
 	/**

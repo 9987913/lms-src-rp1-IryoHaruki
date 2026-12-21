@@ -44,7 +44,7 @@ public class DailyAttendanceForm {
 	private String status;
 	
 	/** 備考 */
-	@Size(max = 100)
+	@Size(max=100)
 	private String note;
 	/** セクション名 */
 	private String sectionName;

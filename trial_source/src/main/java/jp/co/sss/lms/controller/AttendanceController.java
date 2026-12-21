@@ -151,7 +151,8 @@ public class AttendanceController {
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 		
 		studentAttendanceService.updateInputCheck(attendanceForm, result);
-			if(result.hasErrors()) {
+		
+			if(result.hasErrors()) {		
 				attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 				attendanceForm.setHourMap(attendanceUtil.getHourMap());
 				attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
