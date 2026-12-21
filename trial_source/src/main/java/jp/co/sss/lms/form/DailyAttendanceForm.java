@@ -1,5 +1,6 @@
 package jp.co.sss.lms.form;
 
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
@@ -41,7 +42,9 @@ public class DailyAttendanceForm {
 	private String blankTimeValue;
 	/** ステータス */
 	private String status;
+	
 	/** 備考 */
+	@Size(max = 100)
 	private String note;
 	/** セクション名 */
 	private String sectionName;

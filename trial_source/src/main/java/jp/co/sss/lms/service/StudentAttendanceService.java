@@ -9,6 +9,7 @@ import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
 
 import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
@@ -335,6 +336,21 @@ public class StudentAttendanceService {
 		}
 	}
 
+	/**
+	 * 勤怠入力チェック
+	 * @author 井料遥貴 - Task.27
+	 * @param attendanceForm・result
+	 * @return なし
+	 */
+	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result){
+		for(DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
+			Integer noteInt = Integer.valueOf(dailyAttendanceForm.getNote());
+				if(noteInt > 100) {
+				}
+		}
+	}
+	
+	
 	/**
 	 * 勤怠登録・更新処理
 	 * 

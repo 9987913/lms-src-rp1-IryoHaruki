@@ -14,6 +14,7 @@ import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
 import jp.co.sss.lms.form.AttendanceForm;
 import jp.co.sss.lms.service.StudentAttendanceService;
+import jp.co.sss.lms.util.AttendanceUtil;
 import jp.co.sss.lms.util.Constants;
 
 /**
@@ -24,7 +25,9 @@ import jp.co.sss.lms.util.Constants;
 @Controller
 @RequestMapping("/attendance")
 public class AttendanceController {
-
+	
+	@Autowired
+	private AttendanceUtil attendanceUtil;
 	@Autowired
 	private StudentAttendanceService studentAttendanceService;
 	@Autowired
@@ -146,6 +149,13 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
+		
+		studentAttendanceService.updateInputCheck(attendanceForm, result);
+			if(result.hasErrors()) {
+				attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+				attendanceForm.setHourMap(attendanceUtil.getHourMap());
+				attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
+			}
 		
 		return "attendance/detail";
 	}
