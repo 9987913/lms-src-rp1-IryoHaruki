@@ -337,14 +337,14 @@ public class StudentAttendanceService {
 	}
 
 	/**
-	 * 勤怠入力チェック
+	 * 勤怠入力の際のチェック
 	 * @author 井料遥貴 - Task.27
-	 * @param attendanceForm・result
+	 * @param attendanceForm・result(BindingResult)
 	 * @return なし
 	 */
 	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result){
 		for(DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
-			
+			//備考欄の文字数上限チェック - Task.27
 			if(dailyAttendanceForm.getNote().length() > 100) {
 				result.rejectValue(
 						"attendanceList[12].note", 
@@ -354,7 +354,7 @@ public class StudentAttendanceService {
 			}else {
 				
 			}
-			
+			//出勤時間(時)の未入力チェック - Task.27
 			if(dailyAttendanceForm.getTrainingStartHourTime() == null && 
 					dailyAttendanceForm.getTrainingStartMinuteTime() != null) {
 				
@@ -366,7 +366,7 @@ public class StudentAttendanceService {
 			}else {
 				
 			}
-			
+			//出勤時間(分)の未入力チェック - Task.27
 			if(dailyAttendanceForm.getTrainingStartHourTime() != null && 
 					dailyAttendanceForm.getTrainingStartMinuteTime() == null) {
 				
@@ -378,7 +378,7 @@ public class StudentAttendanceService {
 			}else {
 				
 			}
-			
+			//退勤時間(時)の未入力チェック - Task.27
 			if(dailyAttendanceForm.getTrainingEndHourTime() == null && 
 					dailyAttendanceForm.getTrainingEndMinuteTime() != null) {
 				
@@ -390,7 +390,7 @@ public class StudentAttendanceService {
 			}else {
 				
 			}
-			
+			//退勤時間(分)の未入力チェック - Task.27
 			if(dailyAttendanceForm.getTrainingEndHourTime() != null && 
 					dailyAttendanceForm.getTrainingEndMinuteTime() == null) {
 				
@@ -402,7 +402,7 @@ public class StudentAttendanceService {
 			}else {
 				
 			}
-			
+			//退勤時間入力時の出勤時間未入力チェック - Task.27
 			if(dailyAttendanceForm.getTrainingStartHourTime() == null &&
 			   dailyAttendanceForm.getTrainingStartMinuteTime() == null &&
 					dailyAttendanceForm.getTrainingEndTime() != null) {
@@ -413,7 +413,7 @@ public class StudentAttendanceService {
 			}else {
 				
 			}
-			
+			//中抜け時間入力時の出勤時間未入力チェック - Task.27
 			if(dailyAttendanceForm.getBlankTime() != null) {
 				if(dailyAttendanceForm.getTrainingStartTime() == null && 
 					dailyAttendanceForm.getTrainingEndTime() == null) {
@@ -427,8 +427,7 @@ public class StudentAttendanceService {
 			}else {
 				
 			}
-			
-			
+			//チェックのために必要な変数設定(分で比較を行うため) - Task.27
 			if(dailyAttendanceForm.getTrainingStartTime() != null &&
 					dailyAttendanceForm.getTrainingEndTime() != null) {
 				
@@ -441,7 +440,7 @@ public class StudentAttendanceService {
 				Integer incrementedEndTime = endMinuteTime + endHourTime*60;
 				
 				Integer incrementedWorkTime =incrementedEndTime - incrementedStartTime;
-				
+					//出勤時間と退勤時間の前後関係チェック - Task.27
 					if(dailyAttendanceForm.getTrainingStartTime() != null && 
 							dailyAttendanceForm.getTrainingEndTime() != null) {
 						if(incrementedEndTime <= incrementedStartTime) {
@@ -454,7 +453,7 @@ public class StudentAttendanceService {
 					}else {
 						
 					}
-			
+					//勤務時間と中抜け時間の関係性チェック - Task.27
 					if(dailyAttendanceForm.getBlankTime() != null) {
 						if(dailyAttendanceForm.getBlankTime() >= incrementedWorkTime) {
 							result.rejectValue(

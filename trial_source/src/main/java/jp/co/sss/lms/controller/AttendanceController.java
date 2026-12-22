@@ -145,7 +145,6 @@ public class AttendanceController {
 		
 		//井料遥貴 - Task27 (更新時のエラーチェック)
 		studentAttendanceService.updateInputCheck(attendanceForm, result);
-
 		if (result.hasErrors()) {
 			attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 			attendanceForm.setHourMap(attendanceUtil.getHourMap());
