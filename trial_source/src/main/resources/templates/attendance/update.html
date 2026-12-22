@@ -18,44 +18,45 @@
 		</th:block>
 	</th:block>
 	
+	<!-- 井料遥貴 -Task.27(更新ボタン押下時のエラーメッセージ) -->
 	<form th:action="@{/attendance/update}" th:object="${attendanceForm}" method="post">
-	
+		<!-- 備考欄の文字数超過時、エラーメッセージ -->
 		<div th:if="${#fields.hasErrors('attendanceList[12].note')}">
 			<ul style="padding-left: 0; list-style: none;">
 			<li><span th:each="error : ${#fields.errors('attendanceList[12].note')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
 			</ul>
 		</div>
-		
+		<!-- 出勤時間の時が未入力の際、エラーメッセージ -->
 		<div th:if="${#fields.hasErrors('attendanceList[4].trainingStartHourTime')}">
 			<ul style="padding-left: 0; list-style: none;">
 			<li><span th:each="error : ${#fields.errors('attendanceList[4].trainingStartHourTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
 			</ul>
 		</div>
-		
+		<!-- 出勤時間の分が未入力の際、エラーメッセージ -->
 		<div th:if="${#fields.hasErrors('attendanceList[5].trainingStartMinuteTime')}">
 			<ul style="padding-left: 0; list-style: none;">
 			<li><span th:each="error : ${#fields.errors('attendanceList[5].trainingStartMinuteTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
 			</ul>
 		</div>
-		
+		<!-- 退勤時間の時が未入力の際、エラーメッセージ -->
 		<div th:if="${#fields.hasErrors('attendanceList[7].trainingEndHourTime')}">
 			<ul style="padding-left: 0; list-style: none;">
 			<li><span th:each="error : ${#fields.errors('attendanceList[7].trainingEndHourTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
 			</ul>
 		</div>
-		
+		<!-- 退勤時間の分が未入力の際、エラーメッセージ -->
 		<div th:if="${#fields.hasErrors('attendanceList[8].trainingEndMinuteTime')}">
 			<ul style="padding-left: 0; list-style: none;">
 			<li><span th:each="error : ${#fields.errors('attendanceList[8].trainingEndMinuteTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
 			</ul>
 		</div>
-		
+		<!-- 退勤時間入力時に、出勤時間未入力の際の、エラーメッセージ -->
 		<div th:if="${#fields.hasErrors('attendanceList[3].trainingStartTime')}">
 			<ul style="padding-left: 0; list-style: none;">
 			<li><span th:each="error : ${#fields.errors('attendanceList[3].trainingStartTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
 			</ul>
 		</div>
-		
+		<!-- 中抜け時間入力時に、出勤時間未入力の際の、エラーメッセージ -->
 		<div th:if="${#fields.hasErrors('attendanceList[9].blankTime')}">
 			<ul style="padding-left: 0; list-style: none;">
 			<li><span th:each="error : ${#fields.errors('attendanceList[9].blankTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>

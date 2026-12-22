@@ -342,133 +342,136 @@ public class StudentAttendanceService {
 	 * @param attendanceForm・result(BindingResult)
 	 * @return なし
 	 */
-	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result){
-		for(DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
+	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result) {
+		for (DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
 			//備考欄の文字数上限チェック - Task.27
-			if(dailyAttendanceForm.getNote().length() > 100) {
+			if (dailyAttendanceForm.getNote().length() > 100) {
 				result.rejectValue(
-						"attendanceList[12].note", 
+						"attendanceList[12].note",
 						"maxlength",
-						new Object[] {"備考",100}, 
+						new Object[] { "備考", 100 },
 						"備考の長さが100を超えています。");
-			}else {
-				
+			} else {
+
 			}
 			//出勤時間(時)の未入力チェック - Task.27
-			if(dailyAttendanceForm.getTrainingStartHourTime() == null && 
+			if (dailyAttendanceForm.getTrainingStartHourTime() == null &&
 					dailyAttendanceForm.getTrainingStartMinuteTime() != null) {
-				
+
 				result.rejectValue(
 						"attendanceList[4].trainingStartHourTime",
 						"input.invalid",
-						new Object[] {"出勤時間(時)"},
+						new Object[] { "出勤時間(時)" },
 						"出勤時間(時)が正しく入力されていません。");
-			}else {
-				
+			} else {
+
 			}
 			//出勤時間(分)の未入力チェック - Task.27
-			if(dailyAttendanceForm.getTrainingStartHourTime() != null && 
+			if (dailyAttendanceForm.getTrainingStartHourTime() != null &&
 					dailyAttendanceForm.getTrainingStartMinuteTime() == null) {
-				
+
 				result.rejectValue(
 						"attendanceList[5].trainingStartMinuteTime",
 						"input.invalid",
-						new Object[] {"出勤時間(分)"},
+						new Object[] { "出勤時間(分)" },
 						"出勤時間(分)が正しく入力されていません。");
-			}else {
-				
+			} else {
+
 			}
 			//退勤時間(時)の未入力チェック - Task.27
-			if(dailyAttendanceForm.getTrainingEndHourTime() == null && 
+			if (dailyAttendanceForm.getTrainingEndHourTime() == null &&
 					dailyAttendanceForm.getTrainingEndMinuteTime() != null) {
-				
+
 				result.rejectValue(
 						"attendanceList[7].trainingEndHourTime",
 						"input.invalid",
-						new Object[] {"退勤時間(時)"},
+						new Object[] { "退勤時間(時)" },
 						"退勤時間(時)が正しく入力されていません。");
-			}else {
-				
+			} else {
+
 			}
 			//退勤時間(分)の未入力チェック - Task.27
-			if(dailyAttendanceForm.getTrainingEndHourTime() != null && 
+			if (dailyAttendanceForm.getTrainingEndHourTime() != null &&
 					dailyAttendanceForm.getTrainingEndMinuteTime() == null) {
-				
+
 				result.rejectValue(
 						"attendanceList[8].trainingEndMinuteTime",
 						"input.invalid",
-						new Object[] {"退勤時間(分)"},
+						new Object[] { "退勤時間(分)" },
 						"退勤時間(分)が正しく入力されていません。");
-			}else {
-				
+			} else {
+
 			}
 			//退勤時間入力時の出勤時間未入力チェック - Task.27
-			if(dailyAttendanceForm.getTrainingStartHourTime() == null &&
-			   dailyAttendanceForm.getTrainingStartMinuteTime() == null &&
+			if (dailyAttendanceForm.getTrainingStartHourTime() == null &&
+					dailyAttendanceForm.getTrainingStartMinuteTime() == null &&
 					dailyAttendanceForm.getTrainingEndTime() != null) {
 				result.rejectValue(
 						"attendanceList[3].trainingStartTime",
 						"attendance.punchInEmpty",
 						"出勤情報がないため退勤情報を入力出来ません。");
-			}else {
-				
+			} else {
+
 			}
 			//中抜け時間入力時の出勤時間未入力チェック - Task.27
-			if(dailyAttendanceForm.getBlankTime() != null) {
-				if(dailyAttendanceForm.getTrainingStartTime() == null && 
-					dailyAttendanceForm.getTrainingEndTime() == null) {
-					
+			if (dailyAttendanceForm.getBlankTime() != null) {
+				if (dailyAttendanceForm.getTrainingStartTime() == null &&
+						dailyAttendanceForm.getTrainingEndTime() == null) {
+
 					result.rejectValue(
 							"attendanceList[3].trainingStartTime",
 							"input.invalid",
-							new Object[] {"出勤時間"},
+							new Object[] { "出勤時間" },
 							"出勤時間が正しく入力されていません。");
-				}else {}
-			}else {
-				
+				} else {
+				}
+			} else {
+
 			}
 			//チェックのために必要な変数設定(分で比較を行うため) - Task.27
-			if(dailyAttendanceForm.getTrainingStartTime() != null &&
+			if (dailyAttendanceForm.getTrainingStartTime() != null &&
 					dailyAttendanceForm.getTrainingEndTime() != null) {
-				
+
 				Integer startHourTime = dailyAttendanceForm.getTrainingStartHourTime();
 				Integer startMinuteTime = dailyAttendanceForm.getTrainingStartMinuteTime();
-				Integer incrementedStartTime = startMinuteTime + startHourTime*60;
-				
+				Integer incrementedStartTime = startMinuteTime + startHourTime * 60;
+
 				Integer endHourTime = dailyAttendanceForm.getTrainingEndHourTime();
 				Integer endMinuteTime = dailyAttendanceForm.getTrainingEndMinuteTime();
-				Integer incrementedEndTime = endMinuteTime + endHourTime*60;
-				
-				Integer incrementedWorkTime =incrementedEndTime - incrementedStartTime;
-					//出勤時間と退勤時間の前後関係チェック - Task.27
-					if(dailyAttendanceForm.getTrainingStartTime() != null && 
-							dailyAttendanceForm.getTrainingEndTime() != null) {
-						if(incrementedEndTime <= incrementedStartTime) {
-							result.rejectValue(
-									"attendanceList[3].trainingStartTime", 
-									"attendance.trainingTimeRange", 
-									new Object[] {"退勤時刻","出勤時刻"}, 
-									"退勤時刻は出勤時刻より後でなければいけません。");
-						}else {}
-					}else {
-						
+				Integer incrementedEndTime = endMinuteTime + endHourTime * 60;
+
+				Integer incrementedWorkTime = incrementedEndTime - incrementedStartTime;
+				//出勤時間と退勤時間の前後関係チェック - Task.27
+				if (dailyAttendanceForm.getTrainingStartTime() != null &&
+						dailyAttendanceForm.getTrainingEndTime() != null) {
+					if (incrementedEndTime <= incrementedStartTime) {
+						result.rejectValue(
+								"attendanceList[3].trainingStartTime",
+								"attendance.trainingTimeRange",
+								new Object[] { "退勤時刻", "出勤時刻" },
+								"退勤時刻は出勤時刻より後でなければいけません。");
+					} else {
 					}
-					//勤務時間と中抜け時間の関係性チェック - Task.27
-					if(dailyAttendanceForm.getBlankTime() != null) {
-						if(dailyAttendanceForm.getBlankTime() >= incrementedWorkTime) {
-							result.rejectValue(
-									"attendanceList[9].blankTime",
-									"attendance.blankTimeError",
-									"中抜け時間が勤務時間を超えています。");
-						}else {}	
-					}else {}
-				}else {
-				
+				} else {
+
 				}
+				//勤務時間と中抜け時間の関係性チェック - Task.27
+				if (dailyAttendanceForm.getBlankTime() != null) {
+					if (dailyAttendanceForm.getBlankTime() >= incrementedWorkTime) {
+						result.rejectValue(
+								"attendanceList[9].blankTime",
+								"attendance.blankTimeError",
+								"中抜け時間が勤務時間を超えています。");
+					} else {
+					}
+				} else {
+				}
+			} else {
+
 			}
 		}
-	
-	
+	}
+
 	/**
 	 * 勤怠登録・更新処理
 	 * 
