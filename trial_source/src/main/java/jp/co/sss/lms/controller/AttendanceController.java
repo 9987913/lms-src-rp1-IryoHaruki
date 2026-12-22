@@ -25,7 +25,7 @@ import jp.co.sss.lms.util.Constants;
 @Controller
 @RequestMapping("/attendance")
 public class AttendanceController {
-	
+
 	@Autowired
 	private AttendanceUtil attendanceUtil;
 	@Autowired
@@ -54,7 +54,7 @@ public class AttendanceController {
 		// 井料遥貴 - Task25 (勤怠の未入力日の取得)
 		Boolean notEnterCheck = studentAttendanceService.notEnterCheck();
 		model.addAttribute("notEnterCheck", notEnterCheck);
-		
+
 		return "attendance/detail";
 	}
 
@@ -139,20 +139,21 @@ public class AttendanceController {
 	@RequestMapping(path = "/update", params = "complete", method = RequestMethod.POST)
 	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
 			throws ParseException {
-		
+
 		//井料遥貴 - Task26 (出退勤時間の入力形式の変更)
-				studentAttendanceService.formatConversion(attendanceForm);
+		studentAttendanceService.formatConversion(attendanceForm);
 		
+		//井料遥貴 - Task27 (更新時のエラーチェック)
 		studentAttendanceService.updateInputCheck(attendanceForm, result);
-		
-		if(result.hasErrors()) {		
+
+		if (result.hasErrors()) {
 			attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 			attendanceForm.setHourMap(attendanceUtil.getHourMap());
 			attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
-			
+
 			return "attendance/update";
 		}
-	
+
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);
 		model.addAttribute("message", message);
@@ -160,7 +161,7 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-		
+
 		return "attendance/detail";
 	}
 
