@@ -403,7 +403,8 @@ public class StudentAttendanceService {
 				
 			}
 			
-			if(dailyAttendanceForm.getTrainingStartTime() == null &&
+			if(dailyAttendanceForm.getTrainingStartHourTime() == null &&
+			   dailyAttendanceForm.getTrainingStartMinuteTime() == null &&
 					dailyAttendanceForm.getTrainingEndTime() != null) {
 				result.rejectValue(
 						"attendanceList[3].trainingStartTime",
@@ -422,12 +423,6 @@ public class StudentAttendanceService {
 							"input.invalid",
 							new Object[] {"出勤時間"},
 							"出勤時間が正しく入力されていません。");
-					
-					result.rejectValue(
-							"attendanceList[6].trainingEndTime",
-							"input.invalid",
-							new Object[] {"退勤時間"},
-							"退勤時間が正しく入力されていません。");
 				}else {}
 			}else {
 				

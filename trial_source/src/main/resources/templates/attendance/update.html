@@ -17,7 +17,53 @@
 			<h2><small>途中退校日：${dispLeaveDate}</small></h2>
 		</th:block>
 	</th:block>
+	
+	<form th:action="@{/attendance/update}" th:object="${attendanceForm}" method="post">
+	
+		<div th:if="${#fields.hasErrors('attendanceList[12].note')}">
+			<ul style="padding-left: 0; list-style: none;">
+			<li><span th:each="error : ${#fields.errors('attendanceList[12].note')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
+			</ul>
+		</div>
 		
+		<div th:if="${#fields.hasErrors('attendanceList[4].trainingStartHourTime')}">
+			<ul style="padding-left: 0; list-style: none;">
+			<li><span th:each="error : ${#fields.errors('attendanceList[4].trainingStartHourTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
+			</ul>
+		</div>
+		
+		<div th:if="${#fields.hasErrors('attendanceList[5].trainingStartMinuteTime')}">
+			<ul style="padding-left: 0; list-style: none;">
+			<li><span th:each="error : ${#fields.errors('attendanceList[5].trainingStartMinuteTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
+			</ul>
+		</div>
+		
+		<div th:if="${#fields.hasErrors('attendanceList[7].trainingEndHourTime')}">
+			<ul style="padding-left: 0; list-style: none;">
+			<li><span th:each="error : ${#fields.errors('attendanceList[7].trainingEndHourTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
+			</ul>
+		</div>
+		
+		<div th:if="${#fields.hasErrors('attendanceList[8].trainingEndMinuteTime')}">
+			<ul style="padding-left: 0; list-style: none;">
+			<li><span th:each="error : ${#fields.errors('attendanceList[8].trainingEndMinuteTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
+			</ul>
+		</div>
+		
+		<div th:if="${#fields.hasErrors('attendanceList[3].trainingStartTime')}">
+			<ul style="padding-left: 0; list-style: none;">
+			<li><span th:each="error : ${#fields.errors('attendanceList[3].trainingStartTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
+			</ul>
+		</div>
+		
+		<div th:if="${#fields.hasErrors('attendanceList[9].blankTime')}">
+			<ul style="padding-left: 0; list-style: none;">
+			<li><span th:each="error : ${#fields.errors('attendanceList[9].blankTime')}" th:text="'*' + '&nbsp' +${error}"class="help-inline error"></li>
+			</ul>
+		</div>
+		
+	</form>
+	
 	<!-- 井料遥貴 Task.29 一覧のスクロール表示のため、style="max-height: 600px; overflow-y: auto;"を追加 -->
 	<div class="row" style="max-height: 600px; overflow-y: auto;">
 		<div class="bs-component col-sm-12">
@@ -38,7 +84,7 @@
 						</tr>
 					</thead>
 					<tbody>
-						<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}" th:object="${attendanceForm}">
+						<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}">
 							<tr>
 								<th:block>
 									<input type="hidden" th:name="|attendanceList[${stat.index}].isToday|" th:value="${dailyAttendanceForm.isToday}" />
@@ -83,7 +129,7 @@
 								</td>
 								<td class="w70">[[${dailyAttendanceForm.statusDispName}]]</td>
 								<td class="w240">
-									<input type="text" th:name="|attendanceList[${stat.index}].note|" th:value="${dailyAttendanceForm.note}" class="form-control" ></input>
+									<input type="text" th:name="|attendanceList[${stat.index}].note|" th:value="${dailyAttendanceForm.note}" class="form-control"></input>
 								</td>
 							</tr>
 						</th:block>
