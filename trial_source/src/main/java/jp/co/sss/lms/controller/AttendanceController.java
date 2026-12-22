@@ -141,7 +141,18 @@ public class AttendanceController {
 			throws ParseException {
 		
 		//井料遥貴 - Task26 (出退勤時間の入力形式の変更)
-		studentAttendanceService.formatConversion(attendanceForm);
+				studentAttendanceService.formatConversion(attendanceForm);
+		
+		studentAttendanceService.updateInputCheck(attendanceForm, result);
+		
+		if(result.hasErrors()) {		
+			attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+			attendanceForm.setHourMap(attendanceUtil.getHourMap());
+			attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
+			
+			return "attendance/update";
+		}
+	
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);
 		model.addAttribute("message", message);
@@ -149,14 +160,6 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-		
-		studentAttendanceService.updateInputCheck(attendanceForm, result);
-		
-			if(result.hasErrors()) {		
-				attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
-				attendanceForm.setHourMap(attendanceUtil.getHourMap());
-				attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
-			}
 		
 		return "attendance/detail";
 	}

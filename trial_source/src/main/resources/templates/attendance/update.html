@@ -17,7 +17,7 @@
 			<h2><small>途中退校日：${dispLeaveDate}</small></h2>
 		</th:block>
 	</th:block>
-
+		
 	<!-- 井料遥貴 Task.29 一覧のスクロール表示のため、style="max-height: 600px; overflow-y: auto;"を追加 -->
 	<div class="row" style="max-height: 600px; overflow-y: auto;">
 		<div class="bs-component col-sm-12">
@@ -38,7 +38,7 @@
 						</tr>
 					</thead>
 					<tbody>
-						<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}">
+						<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}" th:object="${attendanceForm}">
 							<tr>
 								<th:block>
 									<input type="hidden" th:name="|attendanceList[${stat.index}].isToday|" th:value="${dailyAttendanceForm.isToday}" />
@@ -83,7 +83,7 @@
 								</td>
 								<td class="w70">[[${dailyAttendanceForm.statusDispName}]]</td>
 								<td class="w240">
-									<input type="text" th:name="|attendanceList[${stat.index}].note|" th:value="${dailyAttendanceForm.note}" class="form-control"></input>
+									<input type="text" th:name="|attendanceList[${stat.index}].note|" th:value="${dailyAttendanceForm.note}" class="form-control" ></input>
 								</td>
 							</tr>
 						</th:block>

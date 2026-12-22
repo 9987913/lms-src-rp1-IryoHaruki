@@ -347,7 +347,7 @@ public class StudentAttendanceService {
 			
 			if(dailyAttendanceForm.getNote().length() > 100) {
 				result.rejectValue(
-						"note", 
+						"attendanceList[12].note", 
 						"maxlength",
 						new Object[] {"備考",100}, 
 						"備考の長さが100を超えています。");
@@ -359,7 +359,7 @@ public class StudentAttendanceService {
 					dailyAttendanceForm.getTrainingStartMinuteTime() != null) {
 				
 				result.rejectValue(
-						"trainingStartHourTime",
+						"attendanceList[4].trainingStartHourTime",
 						"input.invalid",
 						new Object[] {"出勤時間(時)"},
 						"出勤時間(時)が正しく入力されていません。");
@@ -371,7 +371,7 @@ public class StudentAttendanceService {
 					dailyAttendanceForm.getTrainingStartMinuteTime() == null) {
 				
 				result.rejectValue(
-						"trainingStartMinuteTime",
+						"attendanceList[5].trainingStartMinuteTime",
 						"input.invalid",
 						new Object[] {"出勤時間(分)"},
 						"出勤時間(分)が正しく入力されていません。");
@@ -383,7 +383,7 @@ public class StudentAttendanceService {
 					dailyAttendanceForm.getTrainingEndMinuteTime() != null) {
 				
 				result.rejectValue(
-						"trainingEndHourTime",
+						"attendanceList[7].trainingEndHourTime",
 						"input.invalid",
 						new Object[] {"退勤時間(時)"},
 						"退勤時間(時)が正しく入力されていません。");
@@ -395,7 +395,7 @@ public class StudentAttendanceService {
 					dailyAttendanceForm.getTrainingEndMinuteTime() == null) {
 				
 				result.rejectValue(
-						"trainingEndMinuteTime",
+						"attendanceList[8].trainingEndMinuteTime",
 						"input.invalid",
 						new Object[] {"退勤時間(分)"},
 						"退勤時間(分)が正しく入力されていません。");
@@ -406,7 +406,7 @@ public class StudentAttendanceService {
 			if(dailyAttendanceForm.getTrainingStartTime() == null &&
 					dailyAttendanceForm.getTrainingEndTime() != null) {
 				result.rejectValue(
-						"trainingStartTime",
+						"attendanceList[3].trainingStartTime",
 						"attendance.punchInEmpty",
 						"出勤情報がないため退勤情報を入力出来ません。");
 			}else {
@@ -418,13 +418,13 @@ public class StudentAttendanceService {
 					dailyAttendanceForm.getTrainingEndTime() == null) {
 					
 					result.rejectValue(
-							"trainingStartTime",
+							"attendanceList[3].trainingStartTime",
 							"input.invalid",
 							new Object[] {"出勤時間"},
 							"出勤時間が正しく入力されていません。");
 					
 					result.rejectValue(
-							"trainingEndTime",
+							"attendanceList[6].trainingEndTime",
 							"input.invalid",
 							new Object[] {"退勤時間"},
 							"退勤時間が正しく入力されていません。");
@@ -436,15 +436,22 @@ public class StudentAttendanceService {
 			
 			if(dailyAttendanceForm.getTrainingStartTime() != null &&
 					dailyAttendanceForm.getTrainingEndTime() != null) {
-				Integer startTimeInt = Integer.valueOf(dailyAttendanceForm.getTrainingStartTime());
-				Integer endTimeInt = Integer.valueOf(dailyAttendanceForm.getTrainingEndTime());
-				Integer workTime = endTimeInt - startTimeInt;
+				
+				Integer startHourTime = dailyAttendanceForm.getTrainingStartHourTime();
+				Integer startMinuteTime = dailyAttendanceForm.getTrainingStartMinuteTime();
+				Integer incrementedStartTime = startMinuteTime + startHourTime*60;
+				
+				Integer endHourTime = dailyAttendanceForm.getTrainingEndHourTime();
+				Integer endMinuteTime = dailyAttendanceForm.getTrainingEndMinuteTime();
+				Integer incrementedEndTime = endMinuteTime + endHourTime*60;
+				
+				Integer incrementedWorkTime =incrementedEndTime - incrementedStartTime;
 				
 					if(dailyAttendanceForm.getTrainingStartTime() != null && 
 							dailyAttendanceForm.getTrainingEndTime() != null) {
-						if(endTimeInt < startTimeInt) {
+						if(incrementedEndTime <= incrementedStartTime) {
 							result.rejectValue(
-									"trainingStartTime", 
+									"attendanceList[3].trainingStartTime", 
 									"attendance.trainingTimeRange", 
 									new Object[] {"退勤時刻","出勤時刻"}, 
 									"退勤時刻は出勤時刻より後でなければいけません。");
@@ -452,21 +459,20 @@ public class StudentAttendanceService {
 					}else {
 						
 					}
-					
+			
 					if(dailyAttendanceForm.getBlankTime() != null) {
-						if(dailyAttendanceForm.getBlankTime() > workTime) {
+						if(dailyAttendanceForm.getBlankTime() >= incrementedWorkTime) {
 							result.rejectValue(
-									"blankTime",
+									"attendanceList[9].blankTime",
 									"attendance.blankTimeError",
 									"中抜け時間が勤務時間を超えています。");
 						}else {}	
-					}else {
-						
-					}	
+					}else {}
+				}else {
+				
+				}
+			}
 		}
-	}
-	
-}
 	
 	
 	/**
