@@ -445,10 +445,12 @@ public class StudentAttendanceService {
 				if (dailyAttendanceForm.getTrainingStartTime() != null &&
 						dailyAttendanceForm.getTrainingEndTime() != null) {
 					if (incrementedEndTime <= incrementedStartTime) {
+						Integer sentenceNumber = dailyAttendanceForm.getStudentAttendanceId();
+						
 						result.rejectValue(
 								"attendanceList[3].trainingStartTime",
 								"attendance.trainingTimeRange",
-								new Object[] { "退勤時刻", "出勤時刻" },
+								new Object[] {sentenceNumber + "行目"},
 								"退勤時刻は出勤時刻より後でなければいけません。");
 					} else {
 					}
