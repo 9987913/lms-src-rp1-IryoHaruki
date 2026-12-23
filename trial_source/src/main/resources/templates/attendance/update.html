@@ -75,7 +75,8 @@
 						<tr>
 							<th class="w140">日付</th>
 							<th class="w300">コース内容</th>
-							<th class="w70">出勤</th>
+							<th class="w310"></th>
+							<th class="w70" >出勤</th>
 							<th class="w70"></th>
 							<th class="w70">退勤</th>
 							<th class="w70"></th>
@@ -97,6 +98,11 @@
 								</th:block>
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
+								
+								<!-- 井料遥貴-Task28 勤怠直接管理画面にて、定時ボタンを押した際の数値反映 -->
+								<td class="w310">
+									<button class="fixedTimeBtn" type="button">定時</button>
+								</td>
 								
 								<td class="w70">
 									<select th:name="|attendanceList[${stat.index}].trainingStartHourTime|" class="form-control">
@@ -159,6 +165,16 @@
 				event.preventDefault();
 			}
 		 });
+		 
+		 /* 井料遥貴-Task28 勤怠直接管理画面にて、更新ボタンを押下した場合のポップアップ */
+		 const btn = document.querySelectorAll('.fixedTimeBtn');
+		 
+		btn.forEach((fixedTimeBtn) => {
+			fixedTimeBtn.addEventListener('click', () => {
+			alert("ボタン押下");
+			});
+		});
+		
 	</script>
 	
 </body>
