@@ -99,30 +99,30 @@
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
 								
-								<!-- 井料遥貴-Task28 勤怠直接管理画面にて、定時ボタンを押した際の数値反映 -->
+								<!-- 井料遥貴-Task28 勤怠直接管理画面にて、定時ボタンを押した際の数値反映(定時ボタンの追加) -->
 								<td class="w310">
-									<button class="fixedTimeBtn" type="button">定時</button>
+									<button class="btn btn-default" data-js="fixedTimeBtn"  type="button">定時</button>
 								</td>
 								
 								<td class="w70">
-									<select th:name="|attendanceList[${stat.index}].trainingStartHourTime|" class="form-control">
+									<select th:name="|attendanceList[${stat.index}].trainingStartHourTime|" class="form-control" data-js="startHourTime">
 										<option th:each="trainingStartHourTime : ${attendanceForm.hourMap}" th:value="${trainingStartHourTime.key}" th:inline="text" class="form-control" 
 											th:selected="${trainingStartHourTime.key == dailyAttendanceForm.trainingStartHourTime}">[[${trainingStartHourTime.value}]]</option>
 									</select>
 								<td class="w70">
-									<select th:name="|attendanceList[${stat.index}].trainingStartMinuteTime|" class="form-control">
+									<select th:name="|attendanceList[${stat.index}].trainingStartMinuteTime|" class="form-control" data-js="startMinuteTime">
 										<option th:each="trainingStartMinuteTime : ${attendanceForm.minuteMap}" th:value="${trainingStartMinuteTime.key}" th:inline="text" class="form-control" 
 											th:selected="${trainingStartMinuteTime.key == dailyAttendanceForm.trainingStartMinuteTime}">[[${trainingStartMinuteTime.value}]]</option>
 									</select>
 								</td>
 								<td class="w70">
-									<select th:name="|attendanceList[${stat.index}].trainingEndHourTime|" class="form-control">
+									<select th:name="|attendanceList[${stat.index}].trainingEndHourTime|" class="form-control" data-js="endHourTime">
 										<option th:each="trainingEndHourTime : ${attendanceForm.hourMap}" th:value="${trainingEndHourTime.key}" th:inline="text" class="form-control" 
 											th:selected="${trainingEndHourTime.key == dailyAttendanceForm.trainingEndHourTime}">[[${trainingEndHourTime.value}]]</option>
 									</select>
 								</td>
 								<td class="w70">
-									<select th:name="|attendanceList[${stat.index}].trainingEndMinuteTime|" class="form-control">
+									<select th:name="|attendanceList[${stat.index}].trainingEndMinuteTime|" class="form-control" data-js="endMinuteTime">
 										<option th:each="trainingEndMinuteTime : ${attendanceForm.minuteMap}" th:value="${trainingEndMinuteTime.key}" th:inline="text" class="form-control" 
 											th:selected="${trainingEndMinuteTime.key == dailyAttendanceForm.trainingEndMinuteTime}">[[${trainingEndMinuteTime.value}]]</option>
 									</select>
@@ -166,15 +166,34 @@
 			}
 		 });
 		 
-		 /* 井料遥貴-Task28 勤怠直接管理画面にて、更新ボタンを押下した場合のポップアップ */
-		 const btn = document.querySelectorAll('.fixedTimeBtn');
+		 /* 井料遥貴-Task28 勤怠直接管理画面にて、定時ボタンを押した際に初期値で定時が入る */
+		const btn = document.querySelectorAll('[data-js="fixedTimeBtn"]');
+		const inputStartHourTime = document.querySelectorAll('[data-js="startHourTime"]')
+		const inputStartMinuteTime = document.querySelectorAll('[data-js="startMinuteTime"]')
+		const inputEndHourTime = document.querySelectorAll('[data-js="endHourTime"]')
+		const inputEndMinuteTime = document.querySelectorAll('[data-js="endMinuteTime"]')
 		 
-		btn.forEach((fixedTimeBtn) => {
-			fixedTimeBtn.addEventListener('click', () => {
-			alert("ボタン押下");
-			});
-		});
+		 	/*初期値の定時9:00-18:00を設定。*/
+			btn.forEach((fixedTimeBtn, index) => {
+				fixedTimeBtn.addEventListener('click', () => {
+				 
+				 if(inputStartHourTime[index]){
+					inputStartHourTime[index].value = 9;
+					}
+					
+				 if(inputStartMinuteTime[index]){
+					inputStartMinuteTime[index].value = 0;
+					}
 		
+				 if(inputEndHourTime[index]){
+					inputEndHourTime[index].value = 18;
+					}
+		
+				 if(inputEndMinuteTime[index]){
+					inputEndMinuteTime[index].value = 0;
+					}
+		});
+	});		
 	</script>
 	
 </body>
