@@ -133,7 +133,7 @@ public class AttendanceController {
 	 * @param attendanceForm
 	 * @param model
 	 * @param result
-	 * @return 勤怠管理画面
+	 * @return 勤怠管理画面、勤怠情報直接変更画面(更新エラー時)
 	 * @throws ParseException
 	 */
 	@RequestMapping(path = "/update", params = "complete", method = RequestMethod.POST)

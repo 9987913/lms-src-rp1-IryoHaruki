@@ -127,7 +127,6 @@
 											th:selected="${trainingEndMinuteTime.key == dailyAttendanceForm.trainingEndMinuteTime}">[[${trainingEndMinuteTime.value}]]</option>
 									</select>
 								</td>
-								
 								<td class="w80">
 									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control">
 										<option th:each="blankTime : ${attendanceForm.blankTimes}" th:value="${blankTime.key}" th:inline="text" class="form-control" 
