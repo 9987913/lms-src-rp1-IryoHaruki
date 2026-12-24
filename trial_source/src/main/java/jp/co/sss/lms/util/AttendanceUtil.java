@@ -84,6 +84,7 @@ public class AttendanceUtil {
 		TrainingTime total = new TrainingTime(hour, minute);
 		return total;
 	}
+	
 	/**
 	 * 時間（hour）のプルダウンマップを生成
 	 * @author 井料遥貴 - Task.26
@@ -91,9 +92,8 @@ public class AttendanceUtil {
 	 */
 	public LinkedHashMap<Integer, String> getHourMap() {
 		LinkedHashMap<Integer, String> hourMap = new LinkedHashMap<>();
-		//初期値に未記入の状態を設定
 		hourMap.put(null, "");
-		//hourを23時まで表記されるように設定
+		//時間(hour)を１時間刻みで、23時まで表記されるように設定
 		for (int i = 0; i < 24; i++) {
 			hourMap.put(i, String.format("%02d", i));
 		}
@@ -107,9 +107,8 @@ public class AttendanceUtil {
 	 */
 	public LinkedHashMap<Integer, String> getMinuteMap() {
 		LinkedHashMap<Integer, String> minuteMap = new LinkedHashMap<>();
-		//初期値に未記入の状態を設定
 		minuteMap.put(null, "");
-		//minuteを59分まで表記されるように設定
+		//時間(minute)を１分刻みで、59分まで表記されるように設定
 		for (int i = 0; i < 60; i++) {
 			minuteMap.put(i, String.format("%02d", i));
 		}
@@ -123,9 +122,9 @@ public class AttendanceUtil {
 	 * @return Integer型の出退勤時間（時), 空欄の場合のnull
 	 */
 	public Integer getHour(String HourTime) {
-		//出退勤時間の文字列のうち、hourに当たる部分を抜き出し、Integer型に変換
+		//出退勤時間の文字列のうち、時間(hour)に当たる部分を抜き出し、Integer型に変換
 		if (HourTime != null && !HourTime.isEmpty()) {
-			//出勤時間の「時」を抜き出して代入
+			//出退勤時間の時間(hour)を抜き出して代入
 			String HourTimeStr = HourTime.substring(0, 2);
 			Integer HourTimeInt = Integer.parseInt(HourTimeStr);
 			return HourTimeInt;
@@ -141,9 +140,9 @@ public class AttendanceUtil {
 	 * @return Integer型の出退勤時間（分), 空欄の場合のnull
 	 */
 	public Integer getMinute(String MinuteTime) {
-		//出退勤時間の文字列のうち、minuteに当たる部分を抜き出し、Integer型に変換
+		//出退勤時間の文字列のうち、時間(minute)に当たる部分を抜き出し、Integer型に変換
 		if (MinuteTime != null && !MinuteTime.isEmpty()) {
-			//出勤時間の「分」を抜き出して代入
+			//出退勤時間の時間(minute)を抜き出して代入
 			String MinuteTimeStr = MinuteTime.substring(3);
 			Integer MinuteTimeInt = Integer.parseInt(MinuteTimeStr);
 			return MinuteTimeInt;
